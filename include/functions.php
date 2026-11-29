@@ -80,7 +80,7 @@ function get_404_page()
 
 		foreach($result as $r)
 		{
-			$post_title = $r->post_title;
+			$post_title = esc_attr($r->post_title);
 			$post_content = apply_filters('the_content', $r->post_content);
 		}
 	}

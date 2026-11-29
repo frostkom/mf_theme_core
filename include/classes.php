@@ -1458,7 +1458,7 @@ class mf_theme_core
 
 		foreach($result as $r)
 		{
-			$media_title = $r->post_title;
+			$media_title = esc_attr($r->post_title);
 			$media_name = sanitize_title($media_title);
 			$media_guid = $r->guid;
 			$media_extension = pathinfo($media_guid, PATHINFO_EXTENSION);
@@ -4473,7 +4473,7 @@ class widget_theme_core_related extends WP_Widget
 				$query_where .= " AND term_id IN('".implode("','", $arr_related_categories)."')";
 			}
 
-			$result = $wpdb->get_results($wpdb->prepare("SELECT ID, post_title, post_excerpt FROM ".$wpdb->posts.$query_join." WHERE post_type = %s AND post_status = %s AND ID != '%d'".$query_where." GROUP BY post_title ORDER BY post_date DESC LIMIT 0, ".$instance['news_amount'], $instance['news_post_type'], 'publish', $post_id));
+			$result = $wpdb->get_results($wpdb->prepare("SELECT ID, post_title, post_excerpt FROM ".$wpdb->posts.$query_join." WHERE post_type = %s AND post_status = %s AND post_password = '' AND ID != '%d'".$query_where." GROUP BY post_title ORDER BY post_date DESC LIMIT 0, ".$instance['news_amount'], $instance['news_post_type'], 'publish', $post_id));
 
 			foreach($result as $r)
 			{
@@ -4781,12 +4781,12 @@ class widget_theme_core_promo extends WP_Widget
 		{
 			$arr_pages = [];
 
-			$result = $wpdb->get_results($wpdb->prepare("SELECT ID, post_title, post_content FROM ".$wpdb->posts." WHERE post_type = %s AND post_status = %s AND ID IN('".implode("','", $instance['promo_include'])."') ORDER BY menu_order ASC", 'page', 'publish'));
+			$result = $wpdb->get_results($wpdb->prepare("SELECT ID, post_title, post_content FROM ".$wpdb->posts." WHERE post_type = %s AND post_status = %s AND post_password = '' AND ID IN('".implode("','", $instance['promo_include'])."') ORDER BY menu_order ASC", 'page', 'publish'));
 
 			foreach($result as $r)
 			{
 				$post_id = $r->ID;
-				$post_title = $r->post_title;
+				$post_title = esc_attr($r->post_title);
 				$post_content = $r->post_content;
 
 				if(strlen($post_content) < 60 && preg_match("/youtube\.com|youtu\.be/i", $post_content))
@@ -4810,7 +4810,7 @@ class widget_theme_core_promo extends WP_Widget
 						$post_thumbnail = apply_filters('get_image_fallback', "");
 					}
 
-					$post_url = get_permalink($post_id);
+					$post_url = esc_url(get_permalink($post_id));
 
 					$arr_pages[$post_id] = array(
 						'title' => $post_title,
