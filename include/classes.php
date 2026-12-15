@@ -2,20 +2,20 @@
 
 class mf_theme_core
 {
-	var $post_type = __CLASS__;
-	var $meta_prefix;
-	var $options_params = [];
-	var $options = [];
-	var $options_fonts = [];
-	var $title_format = "[page_title][site_title][site_description][page_number]";
-	var $is_theme_active = '';
-	var $custom_widget_area = [];
-	var $site_url = "";
-	var $footer_output;
-	var $id_temp = '';
-	var $param = [];
-	var $post_id_old;
-	var $post_id_new;
+	public $post_type = __CLASS__;
+	public $meta_prefix;
+	public $options_params = [];
+	public $options = [];
+	public $options_fonts = [];
+	public $title_format = "[page_title][site_title][site_description][page_number]";
+	public $is_theme_active = '';
+	public $custom_widget_area = [];
+	public $site_url = "";
+	public $footer_output;
+	public $id_temp = '';
+	public $param = [];
+	public $post_id_old;
+	public $post_id_new;
 
 	function __construct()
 	{
@@ -3501,11 +3501,11 @@ class mf_theme_core
 
 class widget_theme_core_area extends WP_Widget
 {
-	var $obj_theme_core = "";
+	public $obj_theme_core = "";
 
-	var $widget_ops = [];
+	public $widget_ops = [];
 
-	var $arr_default = array(
+	public $arr_default = array(
 		'widget_area_id' => '',
 		'widget_area_name' => '',
 		'widget_area_class' => "",
@@ -3585,11 +3585,11 @@ class widget_theme_core_area extends WP_Widget
 
 class widget_theme_core_logo extends WP_Widget
 {
-	var $obj_theme_core = "";
+	public $obj_theme_core = "";
 
-	var $widget_ops = [];
+	public $widget_ops = [];
 
-	var $arr_default = array(
+	public $arr_default = array(
 		'logo_url' => '',
 		'logo_display' => 'all',
 		'logo_title' => '',
@@ -3694,11 +3694,11 @@ class widget_theme_core_logo extends WP_Widget
 
 class widget_theme_core_search extends WP_Widget
 {
-	var $obj_theme_core = "";
+	public $obj_theme_core = "";
 
-	var $widget_ops = [];
+	public $widget_ops = [];
 
-	var $arr_default = array(
+	public $arr_default = array(
 		'search_placeholder' => "",
 		'search_hide_on_mobile' => 'no',
 		'search_animate' => 'yes',
@@ -3770,9 +3770,9 @@ class widget_theme_core_search extends WP_Widget
 
 class widget_theme_core_news extends WP_Widget
 {
-	var $obj_theme_core;
-	var $widget_ops;
-	var $arr_default = array(
+	public $obj_theme_core;
+	public $widget_ops;
+	public $arr_default = array(
 		'news_title' => "",
 		'news_type' => 'original',
 		'news_categories' => [],
@@ -4145,11 +4145,11 @@ class widget_theme_core_news extends WP_Widget
 
 class widget_theme_core_info extends WP_Widget
 {
-	var $obj_theme_core = "";
+	public $obj_theme_core = "";
 
-	var $widget_ops = [];
+	public $widget_ops = [];
 
-	var $arr_default = array(
+	public $arr_default = array(
 		'info_image' => '',
 		'info_title' => '',
 		'info_content' => '',
@@ -4403,11 +4403,11 @@ class widget_theme_core_info extends WP_Widget
 
 class widget_theme_core_related extends WP_Widget
 {
-	var $obj_theme_core = "";
+	public $obj_theme_core = "";
 
-	var $widget_ops = [];
+	public $widget_ops = [];
 
-	var $arr_default = array(
+	public $arr_default = array(
 		'news_title' => '',
 		'news_post_type' => 'post',
 		'news_categories' => [],
@@ -4748,11 +4748,11 @@ class widget_theme_core_related extends WP_Widget
 
 class widget_theme_core_promo extends WP_Widget
 {
-	var $obj_theme_core = "";
+	public $obj_theme_core = "";
 
-	var $widget_ops = [];
+	public $widget_ops = [];
 
-	var $arr_default = array(
+	public $arr_default = array(
 		'promo_title' => "",
 		'promo_include' => [],
 		'promo_page_titles' => 'yes',
@@ -4899,11 +4899,11 @@ class widget_theme_core_promo extends WP_Widget
 
 class widget_theme_core_page_index extends WP_Widget
 {
-	var $obj_theme_core = "";
+	public $obj_theme_core = "";
 
-	var $widget_ops = [];
+	public $widget_ops = [];
 
-	var $arr_default = array(
+	public $arr_default = array(
 		'widget_title' => "",
 	);
 
